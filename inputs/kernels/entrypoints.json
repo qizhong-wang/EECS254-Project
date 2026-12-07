@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "configuration": "Main 6-GPM experiments documented in M0; GEMM-j and GPGPU-style blocked LUD.",
+  "path_base": "inputs/kernels",
+  "source_base": "WAFERMAP_REPO",
+  "benchmarks": {
+    "mt": {
+      "file": "mt/MatrixTranspose_Kernels.cl",
+      "entry_points": [
+        {
+          "name": "matrixTranspose",
+          "source": [
+            "mgpusim/benchmarks/amdappsdk/matrixtranspose/matrixtranspose.go:82",
+            "mgpusim/benchmarks/amdappsdk/matrixtranspose/matrixtranspose.go:168"
+          ]
+        }
+      ]
+    },
+    "nw": {
+      "file": "nw/nw.cl",
+      "entry_points": [
+        {
+          "name": "nw_kernel1",
+          "source": [
+            "mgpusim/benchmarks/rodinia/nw/benchmark.go:108",
+            "mgpusim/benchmarks/rodinia/nw/benchmark.go:260"
+          ]
+        },
+        {
+          "name": "nw_kernel2",
+          "source": [
+            "mgpusim/benchmarks/rodinia/nw/benchmark.go:114",
+            "mgpusim/benchmarks/rodinia/nw/benchmark.go:296"
+          ]
+        }
+      ]
+    },
+    "relu": {
+      "file": "relu/kernels.cl",
+      "entry_points": [
+        {
+          "name": "ReLUForward",
+          "source": [
+            "mgpusim/benchmarks/dnn/layer_benchmarks/relu/main.go:52",
+            "mgpusim/benchmarks/dnn/layer_benchmarks/relu/main.go:128"
+          ]
+        }
+      ]
+    },
+    "aes": {
+      "file": "aes/kernels.cl",
+      "entry_points": [
+        {
+          "name": "Encrypt",
+          "source": [
+            "mgpusim/benchmarks/heteromark/aes/aes.go:128",
+            "mgpusim/benchmarks/heteromark/aes/aes.go:207"
+          ]
+        }
+      ]
+    },
+    "scnv": {
+      "file": "scnv/SimpleConvolution_Kernels.cl",
+      "entry_points": [
+        {
+          "name": "simpleNonSeparableConvolution",
+          "source": [
+            "mgpusim/benchmarks/amdappsdk/simpleconvolution/simpleconvolution.go:78",
+            "mgpusim/benchmarks/amdappsdk/simpleconvolution/simpleconvolution.go:187"
+          ]
+        }
+      ]
+    },
+    "fft": {
+      "file": "fft/fft.cl",
+      "entry_points": [
+        {
+          "name": "fft1D_512",
+          "source": [
+            "mgpusim/benchmarks/shoc/fft/fft.go:80",
+            "mgpusim/benchmarks/shoc/fft/fft.go:140"
+          ]
+        }
+      ]
+    },
+    "fir": {
+      "file": "fir/kernels.cl",
+      "entry_points": [
+        {
+          "name": "FIR",
+          "source": [
+            "mgpusim/benchmarks/heteromark/fir/fir.go:61",
+            "mgpusim/benchmarks/heteromark/fir/fir.go:171"
+          ]
+        }
+      ]
+    },
+    "gemm": {
+      "file": "gemm/gemmj/gemm.cl",
+      "entry_points": [
+        {
+          "name": "gemm_j",
+          "source": [
+            "mgpusim/benchmarks/polybench/gemmj/benchmark.go:83",
+            "mgpusim/benchmarks/polybench/gemmj/benchmark.go:1378"
+          ]
+        }
+      ]
+    },
+    "2mm": {
+      "file": "2mm/2mm.cl",
+      "entry_points": [
+        {
+          "name": "mm2_kernel1",
+          "source": [
+            "mgpusim/benchmarks/polybench/mm2/benchmark.go:104",
+            "mgpusim/benchmarks/polybench/mm2/benchmark.go:402"
+          ]
+        },
+        {
+          "name": "mm2_kernel2",
+          "source": [
+            "mgpusim/benchmarks/polybench/mm2/benchmark.go:109",
+            "mgpusim/benchmarks/polybench/mm2/benchmark.go:423"
+          ]
+        }
+      ]
+    },
+    "3mm": {
+      "file": "3mm/3mm.cl",
+      "entry_points": [
+        {
+          "name": "mm3_kernel1",
+          "source": [
+            "mgpusim/benchmarks/polybench/mm3/benchmark.go:114",
+            "mgpusim/benchmarks/polybench/mm3/benchmark.go:440"
+          ]
+        },
+        {
+          "name": "mm3_kernel2",
+          "source": [
+            "mgpusim/benchmarks/polybench/mm3/benchmark.go:119",
+            "mgpusim/benchmarks/polybench/mm3/benchmark.go:457"
+          ]
+        },
+        {
+          "name": "mm3_kernel3",
+          "source": [
+            "mgpusim/benchmarks/polybench/mm3/benchmark.go:124",
+            "mgpusim/benchmarks/polybench/mm3/benchmark.go:474"
+          ]
+        }
+      ]
+    },
+    "syrk": {
+      "file": "syrk/syrk.cl",
+      "entry_points": [
+        {
+          "name": "syrk_kernel",
+          "source": [
+            "mgpusim/benchmarks/polybench/syrk/benchmark.go:87",
+            "mgpusim/benchmarks/polybench/syrk/benchmark.go:174"
+          ]
+        }
+      ]
+    },
+    "syr2k": {
+      "file": "syr2k/syr2k.cl",
+      "entry_points": [
+        {
+          "name": "syr2k_kernel",
+          "source": [
+            "mgpusim/benchmarks/polybench/syr2k/benchmark.go:88",
+            "mgpusim/benchmarks/polybench/syr2k/benchmark.go:187"
+          ]
+        }
+      ]
+    },
+    "lud": {
+      "file": "lud/ludgpgpu_cyclic2d.cl",
+      "entry_points": [
+        {
+          "name": "ludgpgpu_diagonal",
+          "source": [
+            "mgpusim/benchmarks/rodinia/ludblocked/benchmark.go:120",
+            "mgpusim/benchmarks/rodinia/ludblocked/benchmark.go:396"
+          ]
+        },
+        {
+          "name": "ludgpgpu_perimeter",
+          "source": [
+            "mgpusim/benchmarks/rodinia/ludblocked/benchmark.go:121",
+            "mgpusim/benchmarks/rodinia/ludblocked/benchmark.go:416"
+          ]
+        },
+        {
+          "name": "ludgpgpu_internal",
+          "source": [
+            "mgpusim/benchmarks/rodinia/ludblocked/benchmark.go:122",
+            "mgpusim/benchmarks/rodinia/ludblocked/benchmark.go:429"
+          ]
+        }
+      ]
+    },
+    "gauss": {
+      "file": "gauss/gaussian.cl",
+      "entry_points": [
+        {
+          "name": "Fan1",
+          "source": [
+            "mgpusim/benchmarks/rodinia/gaussian/benchmark.go:120",
+            "mgpusim/benchmarks/rodinia/gaussian/benchmark.go:437"
+          ]
+        },
+        {
+          "name": "Fan2",
+          "source": [
+            "mgpusim/benchmarks/rodinia/gaussian/benchmark.go:125",
+            "mgpusim/benchmarks/rodinia/gaussian/benchmark.go:454"
+          ]
+        }
+      ]
+    },
+    "bfs": {
+      "file": "bfs/kernels.cl",
+      "entry_points": [
+        {
+          "name": "BFS_kernel_warp",
+          "source": [
+            "mgpusim/benchmarks/shoc/bfs/bfs.go:94",
+            "mgpusim/benchmarks/shoc/bfs/bfs.go:203"
+          ]
+        }
+      ]
+    }
+  }
+}

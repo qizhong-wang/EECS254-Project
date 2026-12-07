@@ -50,3 +50,27 @@ path listed in SOURCES.md using `cmp`. That optional audit needs access to the
 reference checkout at the imported revision; the verification above is entirely
 self-contained. M0 does not establish binary/source equivalence for any existing
 precompiled simulator kernels.
+
+## M1 status: infrastructure work pending
+
+`inputs/kernels/entrypoints.json` records 22 launched kernel entry points for
+15 benchmarks, with source-load and launch citations relative to
+`WAFERMAP_REPO`. It selects GEMM-j and GPGPU-style blocked LUD for the main
+6-GPM configuration. This is driver metadata; future compiler analyses must
+receive selected IR functions without benchmark-specific logic.
+
+Toolchain preflight on 2026-12-06 found no `clang`, `clang-18`, `llvm-config`,
+`llvm-config-18`, `opt-18`, `FileCheck-18`, or `cmake` on PATH. No LLVM
+`ScalarEvolution.h` or `LLVMConfig.cmake` was found in the searched system and
+user installation locations. Consequently there are no installed LLVM tool,
+include, or CMake package paths to record yet. Available tools include
+`/usr/bin/ninja`, `/usr/bin/g++`, and `/usr/bin/python3`.
+The checked host is aarch64 / CentOS Stream 9; `/home` had about 780 MB free.
+No toolchain was downloaded or installed. Work is being transferred to another
+server at the user's request; repeat the preflight there before choosing paths.
+
+M1 is **not complete**: CMake/plugin/lit infrastructure, the IR driver,
+`wm-list-mem`, synthetic tests, and real-kernel analysis results remain to be
+implemented and validated. No compile, analysis, or runtime result is claimed.
+The eventual build and tests must be self-contained and must not require the
+reference checkout. Reports remain private and are not included in Git.
